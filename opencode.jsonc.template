@@ -1,0 +1,71 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    ["opencode-tool-search", {
+      "alwaysLoad": ["read", "write", "edit", "bash", "glob", "grep", "task"]
+    }],
+    "@tarquinen/opencode-dcp@latest"
+  ],
+  "mcp": {
+    "browser-os": {
+      "type": "remote",
+      "url": "http://127.0.0.1:9000/mcp"
+    },
+    "filesystem": {
+      "type": "local",
+      "command": ["node", "${MCP_FILESYSTEM_PATH}", "${MCP_FILESYSTEM_ROOT}"]
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": ["node", "${MCP_SEQUENTIAL_THINKING_PATH}"]
+    },
+    "tavily": {
+      "type": "remote",
+      "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=${TAVILY_API_KEY}"
+    },
+    "fetch": {
+      "type": "local",
+      "command": ["${MCP_FETCH_PYTHON}", "${MCP_FETCH_SERVER_PATH}"]
+    },
+    "memory-keeper": {
+      "type": "local",
+      "command": ["node", "${MCP_MEMORY_KEEPER_PATH}"],
+      "workdir": "${MCP_MEMORY_KEEPER_WORKDIR}"
+    },
+    "exa": {
+      "type": "remote",
+      "url": "https://mcp.exa.ai/mcp?tools=web_search_exa,web_search_advanced_exa,web_fetch_exa&apiKey=${EXA_API_KEY}"
+    },
+    "perplexity": {
+      "type": "local",
+      "command": ["node", "${MCP_PERPLEXITY_PATH}"]
+    }
+  },
+  "agent": {
+    "researcher": {
+      "description": "PhD-level research assistant for academic research — literature reviews, critical analysis, hypothesis testing, and scientific writing. Automatically loads appropriate research skills and follows established methodological protocols.",
+      "mode": "subagent",
+      "prompt": "{file:${OPECONFIG}/agents/researcher.md}"
+    },
+    "yolo": {
+      "description": "Full access mode - all operations allowed",
+      "mode": "primary",
+      "permission": {
+        "bash": "allow",
+        "read": "allow",
+        "edit": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow",
+        "task": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
+        "perplexity_search": "allow",
+        "perplexity_ask": "allow",
+        "perplexity_reason": "allow",
+        "perplexity_research": "allow",
+        "perplexity_compute": "allow"
+      }
+    }
+  }
+}
